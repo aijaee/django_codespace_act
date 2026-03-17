@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>CMS - Add New Post</title>
+  <!-- Load Inter Font -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#334155', // Slate 700 - professional grey
+            accent: '#3b82f6',  // Blue 500 - subtle blue accent
+            'accent-hover': '#2563eb', // Blue 600
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'custom': '8px', // ROUND_EIGHT
+          }
+        }
+      }
+    }
+  </script>
+  <style data-purpose="custom-styling">
+    body {
+      background-color: #f1f5f9;
+      /* Slate 100 - light professional grey background */
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-field {
+      border-radius: 8px;
+      /* Matching ROUND_EIGHT */
+    }
+  </style>
+</head>
+
+<body class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+  <!-- BEGIN: MainContainer -->
+  <main class="max-w-3xl mx-auto" data-purpose="content-wrapper">
+    <!-- BEGIN: HeaderSection -->
+    <header class="mb-10 text-center">
+      {% if post %}
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">Edit CMS Entry</h1>
+        <p class="mt-2 text-sm text-slate-600">Update the post details below.</p>
+      {% else %}
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900">Add New CMS Entry</h1>
+        <p class="mt-2 text-sm text-slate-600">Create a new post for the high school announcement board.</p>
+      {% endif %}
+    </header>
+    <!-- END: HeaderSection -->
+    <!-- BEGIN: FormContainer -->
+    <section class="bg-white p-8 shadow-sm border border-slate-200 rounded-custom" data-purpose="form-section">
+      {% if messages %}
+        <div class="mb-6">
+          {% for message in messages %}
+            <div class="px-4 py-3 rounded-custom bg-green-50 border border-green-200 text-green-800 text-sm">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      
+      {% if post %}
+        <form action="{% url 'edit_post' post.id %}" class="space-y-6" id="post-entry-form" method="POST" enctype="multipart/form-data">
+      {% else %}
+        <form action="{% url 'cms' %}" class="space-y-6" id="post-entry-form" method="POST" enctype="multipart/form-data">
+      {% endif %}
+        {% csrf_token %}
+        
+        <!-- Post Title Field -->
+        <div data-purpose="input-group">
+          <label class="block text-sm font-semibold text-slate-700" for="{{ form.title.id_for_label }}">Post Title</label>
+          <div class="mt-1">
+            {{ form.title }}
+            {% if form.title.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ form.title.errors.0 }}</p>
+            {% endif %}
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Provide a clear, engaging title for your post.</p>
+        </div>
+        
+        <!-- Author Field -->
+        <div data-purpose="input-group">
+          <label class="block text-sm font-semibold text-slate-700" for="{{ form.author.id_for_label }}">Author Name</label>
+          <div class="mt-1">
+            {{ form.author }}
+            {% if form.author.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ form.author.errors.0 }}</p>
+            {% endif %}
+          </div>
+        </div>
+        
+        <!-- Content/Description Field -->
+        <div data-purpose="input-group">
+          <label class="block text-sm font-semibold text-slate-700" for="{{ form.content.id_for_label }}">Content / Description</label>
+          <div class="mt-1">
+            {{ form.content }}
+            {% if form.content.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ form.content.errors.0 }}</p>
+            {% endif %}
+          </div>
+          <p class="mt-1 text-xs text-slate-500">HTML tags are not permitted. Plain text only.</p>
+        </div>
+        
+        <!-- Image Upload Field -->
+        <div data-purpose="upload-group">
+          <label class="block text-sm font-semibold text-slate-700">Feature Image</label>
+          <div
+            class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 border-dashed rounded-custom hover:border-accent transition-colors cursor-pointer group"
+            id="drag-drop-area">
+            <div class="space-y-1 text-center">
+              <svg aria-hidden="true" class="mx-auto h-12 w-12 text-slate-400 group-hover:text-accent transition-colors"
+                fill="none" stroke="currentColor" viewbox="0 0 48 48">
+                <path
+                  d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+              <div class="flex text-sm text-slate-600">
+                <label
+                  class="relative cursor-pointer rounded-md font-medium text-accent hover:text-accent-hover focus-within:outline-none"
+                  for="{{ form.image.id_for_label }}">
+                  <span>Upload a file</span>
+                  {{ form.image }}
+                </label>
+                <p class="pl-1">or drag and drop</p>
+              </div>
+              <p class="text-xs text-slate-500">PNG, JPG, GIF up to 10MB</p>
+              <p class="text-xs text-slate-500 mt-2" id="file-name-display"></p>
+            </div>
+          </div>
+          {% if form.image.errors %}
+            <p class="mt-1 text-xs text-red-600">{{ form.image.errors.0 }}</p>
+          {% endif %}
+        </div>
+        
+        <!-- Form Actions -->
+        <div class="pt-5 flex items-center justify-end space-x-4 border-t border-slate-100">
+          <a href="{% url 'dashboard' %}"
+            class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-custom shadow-sm hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent">
+            Cancel
+          </a>
+          <button
+            class="inline-flex justify-center px-6 py-2 text-sm font-semibold text-white bg-primary border border-transparent rounded-custom shadow-sm hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all"
+            type="submit">
+            {% if post %}
+              Update Post
+            {% else %}
+              Submit Post
+            {% endif %}
+          </button>
+        </div>
+      </form>
+    </section>
+    <!-- END: FormContainer -->
+    <!-- BEGIN: Footer -->
+    <footer class="mt-8 text-center text-slate-400 text-xs">
+      <p>© 2023 High School CMS Administration Portal</p>
+    </footer>
+    <!-- END: Footer -->
+  </main>
+  <!-- END: MainContainer -->
+  <script data-purpose="form-interactions">
+    const fileInput = document.getElementById('id_image');
+    const dragDropArea = document.getElementById('drag-drop-area');
+    const fileNameDisplay = document.getElementById('file-name-display');
+
+    // Handle file selection via input
+    fileInput.addEventListener('change', (e) => {
+      const fileName = e.target.files[0]?.name;
+      if (fileName) {
+        fileNameDisplay.textContent = 'Selected: ' + fileName;
+      }
+    });
+
+    // Handle drag over
+    dragDropArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dragDropArea.classList.add('border-accent', 'bg-blue-50');
+    });
+
+    // Handle drag leave
+    dragDropArea.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDropArea.classList.remove('border-accent', 'bg-blue-50');
+    });
+
+    // Handle drop
+    dragDropArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDropArea.classList.remove('border-accent', 'bg-blue-50');
+      
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        const fileName = files[0].name;
+        fileNameDisplay.textContent = 'Selected: ' + fileName;
+      }
+    });
+  </script>
+</body>
+
+</html>
