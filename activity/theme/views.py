@@ -1,5 +1,5 @@
 from django.shortcuts import render 
 
 def landing(request):
-    return render(request, "base.html")
+    return render(request, "highschool.html")
 

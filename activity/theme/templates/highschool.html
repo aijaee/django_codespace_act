@@ -1,20 +1,289 @@
-{% load static tailwind_tags %}
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-    <title>Django Tailwind</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    {% tailwind_css %}
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>SchoolStream - High School CMS</title>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- BEGIN: Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#334155', // Slate 700 - Professional Grey
+            accent: '#3b82f6',  // Blue 500 - Subtle Accent
+            'accent-soft': '#eff6ff', // Blue 50
+            'base-bg': '#f1f5f9', // Slate 100
+          },
+          borderRadius: {
+            'custom': '8px',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <!-- END: Theme Configuration -->
+  <style data-purpose="custom-styling">
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn-primary {
+      background-color: #334155;
+      color: white;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e293b;
+    }
+
+    .btn-accent {
+      background-color: #3b82f6;
+      color: white;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      opacity: 0.9;
+    }
+
+    .rounded-theme {
+      border-radius: 8px;
+    }
+  </style>
 </head>
 
-<body class="bg-gray-50 text-black font-serif leading-normal tracking-normal">
-
-<div class="container mx-auto">
-    <section class="flex items-center justify-center h-screen">
-        <h1 class="text-5xl">Highschool ❤️</h1>
+<body class="min-h-screen">
+  <!-- BEGIN: Navigation -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-50" data-purpose="main-navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center gap-2">
+          <!-- Logo Placeholder -->
+          <div class="w-8 h-8 bg-primary rounded-theme flex items-center justify-center">
+            <span class="text-white font-bold">S</span>
+          </div>
+          <span class="text-xl font-bold tracking-tight text-slate-900">SchoolStream</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a class="text-sm font-medium text-slate-600 hover:text-accent" href="{% url 'dashboard' %}">Dashboard</a>
+          <button class="btn-accent px-5 py-2 rounded-theme text-sm font-semibold">
+            Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- END: Navigation -->
+  <main>
+    <!-- BEGIN: Hero Section -->
+    <section class="relative bg-white pt-16 pb-20 lg:pt-24 lg:pb-28" data-purpose="hero-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+            Empowering Education with <span class="text-accent">SchoolStream</span>
+          </h1>
+          <p class="mt-6 max-w-2xl mx-auto text-lg text-slate-500">
+            The all-in-one central management system for high school students, teachers, and administrators. Stay
+            organized, informed, and ahead of the curve.
+          </p>
+          <div class="mt-10 flex justify-center gap-4">
+            <a class="btn-primary px-8 py-4 rounded-theme text-lg font-bold shadow-lg" href="{% url 'dashboard' %}">
+              Go to Dashboard
+            </a>
+          </div>
+        </div>
+        <!-- Hero Illustration Placeholder -->
+        <div class="mt-16 relative">
+          <div class="rounded-xl overflow-hidden shadow-2xl border border-slate-200">
+            <img alt="SchoolStream Dashboard Preview" class="w-full h-auto"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAylv6ClJk9ImWiD1D_zxmCh56hrG8CPdO2nWRte_sOb5IdzO3iu2Tlym58fLC0RBn3nHB7xf1M9x8cTEL2-7kJhCcjwcS4hDhHe1j1eXHWuLBuMHkeEOTpYoSy2q5kcxXsL1R_K9szvBvcjiiWghfY6yUXAUwjTxwMbOvyJDYM8xrLSepzVzF2UhvkLcbuiWxy_ox2K3LnYS6RlMRDaXGN9RcIuowAwRjVQ2G4IgAmD5Q_fV5FH8RgiPp6JmK3AJRKROGDADcvYFo8" />
+          </div>
+        </div>
+      </div>
     </section>
-</div>
+    <!-- END: Hero Section -->
+    <!-- BEGIN: Main Content Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" data-purpose="content-grid">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- BEGIN: Important Announcements -->
+        <div class="lg:col-span-1 space-y-6" data-purpose="announcements-column">
+          <div class="bg-white p-6 rounded-theme border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-slate-900">Important Announcements</h2>
+              <span
+                class="bg-red-50 text-red-600 text-xs font-bold px-2 py-1 rounded-full border border-red-100">Urgent</span>
+            </div>
+            <div class="space-y-4">
+              <!-- Announcement Item 1 -->
+              <div class="p-3 border-l-4 border-accent bg-blue-50/50 rounded-r-md">
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Today, 08:30 AM</p>
+                <h3 class="font-bold text-slate-900 mt-1">Parent-Teacher Conferences</h3>
+                <p class="text-sm text-slate-600 mt-1">Sign-ups for next week's conferences are now open via the portal.
+                </p>
+              </div>
+              <!-- Announcement Item 2 -->
+              <div class="p-3 border-l-4 border-slate-300 bg-slate-50 rounded-r-md">
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Yesterday</p>
+                <h3 class="font-bold text-slate-900 mt-1">Winter Break Dates</h3>
+                <p class="text-sm text-slate-600 mt-1">Finalized dates for winter break have been added to the school
+                  calendar.</p>
+              </div>
+              <button class="w-full text-center text-sm font-semibold text-accent hover:underline mt-2">View All
+                Announcements</button>
+            </div>
+          </div>
+          <!-- BEGIN: School Calendar Overview -->
+          <div class="bg-white p-6 rounded-theme border border-slate-200 shadow-sm" data-purpose="calendar-widget">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Calendar Overview</h2>
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <div
+                  class="flex-shrink-0 w-12 h-12 bg-accent/10 text-accent rounded-theme flex flex-col items-center justify-center font-bold">
+                  <span class="text-xs uppercase">Oct</span>
+                  <span class="text-lg">15</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Varsity Football Finals</h4>
+                  <p class="text-xs text-slate-500">7:00 PM - Memorial Stadium</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="flex-shrink-0 w-12 h-12 bg-slate-100 text-slate-500 rounded-theme flex flex-col items-center justify-center font-bold">
+                  <span class="text-xs uppercase">Oct</span>
+                  <span class="text-lg">18</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Science Fair Kickoff</h4>
+                  <p class="text-xs text-slate-500">All Day - School Hall</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="flex-shrink-0 w-12 h-12 bg-slate-100 text-slate-500 rounded-theme flex flex-col items-center justify-center font-bold">
+                  <span class="text-xs uppercase">Oct</span>
+                  <span class="text-lg">22</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-slate-900">Drama Club Auditions</h4>
+                  <p class="text-xs text-slate-500">3:30 PM - Theater Wing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END: School Calendar Overview -->
+        </div>
+        <!-- END: Important Announcements -->
+        <!-- BEGIN: Recent News -->
+        <div class="lg:col-span-2" data-purpose="news-column">
+          <div class="bg-white p-6 rounded-theme border border-slate-200 shadow-sm h-full">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-2xl font-bold text-slate-900">Recent News</h2>
+              <a class="text-sm font-semibold text-accent hover:underline" href="#">See all stories</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- News Card 1 -->
+              <article class="flex flex-col group cursor-pointer" data-purpose="news-card">
+                <div class="relative aspect-video overflow-hidden rounded-theme mb-3">
+                  <img alt="News Image"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5WavqvD9EfyJyhRQHq_lIingErD_vPQT_tQCSnnb0HAmi51ApziPRXhIBd2F6jniFNfo-v4QAANYTvOO-Zn4Z-S0giELX6SZX3YQV2IVyQOD21ZLL9cnlqVx_USGm-4P4QahJaL_i9OpBuX6ySRloCBtPxCux4o9fn0R806io1NyMXQhzVRp7egjLmL71s4CpinEAKcDg-OekI7q9K_YOJxGAEx77wbWuD71W4ZeCNQPbcjNvqJIU6cOtpijZKcRsBy1vcPWrN3go" />
+                </div>
+                <span class="text-xs font-bold text-accent uppercase tracking-widest">Academic Achievement</span>
+                <h3 class="mt-2 text-lg font-bold text-slate-900 group-hover:text-accent transition-colors">National
+                  Merit Semi-Finalists Announced</h3>
+                <p class="mt-2 text-sm text-slate-500 line-clamp-2">We are proud to announce that 12 of our students
+                  have been named National Merit Semi-Finalists for the 2024 academic year...</p>
+                <time class="mt-3 text-xs text-slate-400">Published Oct 12, 2023</time>
+              </article>
+              <!-- News Card 2 -->
+              <article class="flex flex-col group cursor-pointer" data-purpose="news-card">
+                <div class="relative aspect-video overflow-hidden rounded-theme mb-3">
+                  <img alt="News Image"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-vzqCvQzuHC4bIrtB63QHw9I5ZrZZy4VjDaqEnQ8wXHFtug6x9qodBf5JRvhYKUYtzpEzdJ1IOCK7mNiwYnvRQC66il7uxz_TX4yfJpuimOBjPL2E_cfuHomz3XXOEU7lKcWwD_46r6g2Her08irTIM6AoasMLY6bjOHODMAoAa6x4torloEA2y2CEGat3tzbZ6xj8S6zw35gVCzShJgGFDZfiehxG4Tv0n04dn6VRf2uPZOdEIy0qBA0qJPrRiSLUi4ysrq3smz7" />
+                </div>
+                <span class="text-xs font-bold text-accent uppercase tracking-widest">Campus Life</span>
+                <h3 class="mt-2 text-lg font-bold text-slate-900 group-hover:text-accent transition-colors">New STEM
+                  Wing Ribbon Cutting</h3>
+                <p class="mt-2 text-sm text-slate-500 line-clamp-2">Join us this Friday for the official opening of the
+                  state-of-the-art robotic and chemistry labs located in the new North Wing...</p>
+                <time class="mt-3 text-xs text-slate-400">Published Oct 10, 2023</time>
+              </article>
+              <!-- News Card 3 -->
+              <article class="flex flex-col group cursor-pointer" data-purpose="news-card">
+                <div class="relative aspect-video overflow-hidden rounded-theme mb-3">
+                  <img alt="News Image"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJuRzLGOt-xdlXMl8PBO2W3aP-T-RTYK54mAuahmWpsyeeH44qCEABwO0izEcYMUCBfLnOEbJo-2qqXYcOFpI-haecab9SaHeG8c8n1GmvnkfKXkHVUWEGlVh95vASRd8miIgABEjYd3mAPPpIajaJzjtPqFJ2vN3TscB3Uu3FPa9MIlya3yJ0shcyIApoC9lgfFZGSHItcpgX5tNECmhVP2aAMSsD6DO23EOmvE8SBjfCndRw3Bdwd6aTw6nAPBHpq5sMTl-vyiGh" />
+                </div>
+                <span class="text-xs font-bold text-accent uppercase tracking-widest">Athletics</span>
+                <h3 class="mt-2 text-lg font-bold text-slate-900 group-hover:text-accent transition-colors">Girls
+                  Volleyball Takes District Title</h3>
+                <p class="mt-2 text-sm text-slate-500 line-clamp-2">The Lady Falcons secured a hard-fought victory
+                  against rival Central High to claim their third consecutive district championship.</p>
+                <time class="mt-3 text-xs text-slate-400">Published Oct 08, 2023</time>
+              </article>
+              <!-- News Card 4 -->
+              <article class="flex flex-col group cursor-pointer" data-purpose="news-card">
+                <div class="relative aspect-video overflow-hidden rounded-theme mb-3">
+                  <img alt="News Image"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSrarR2AH-ifIJHSH1U2mER7AR6XUDfG9aFEVZH8DucTfQtjtOGvQHuB7OE68Px_cyrnxs2AuBEgbghr1CygyJvWyi4aY51O3bF1_9MbduXL71GMvNQlxMAniit4Zk3RAp2b8PkiqdJ3cfYbjR4KMbNlPCX_C8YIoY9vssmRTKAjofqZwhii9Dq2BRdOdFgCQb8lgH4sUj_EU6U-XI8XPCN8G50GJtLJ20MAApkapvQFvDKP5OtL_UR0OsGnKDwPIRDaEFh2PWfPLt" />
+                </div>
+                <span class="text-xs font-bold text-accent uppercase tracking-widest">Arts &amp; Culture</span>
+                <h3 class="mt-2 text-lg font-bold text-slate-900 group-hover:text-accent transition-colors">Fall Drama
+                  Production: "The Crucible"</h3>
+                <p class="mt-2 text-sm text-slate-500 line-clamp-2">Tickets are now available for this year's ambitious
+                  fall production. Support our performing arts department and get your seats today!</p>
+                <time class="mt-3 text-xs text-slate-400">Published Oct 05, 2023</time>
+              </article>
+            </div>
+          </div>
+        </div>
+        <!-- END: Recent News -->
+      </div>
+    </section>
+    <!-- END: Main Content Grid -->
+  </main>
+  <!-- BEGIN: Footer -->
+  <footer class="bg-white border-t border-slate-200 py-12" data-purpose="footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 bg-primary rounded-theme flex items-center justify-center">
+            <span class="text-white text-xs font-bold">S</span>
+          </div>
+          <span class="text-lg font-bold text-slate-900">SchoolStream</span>
+        </div>
+        <div class="flex gap-8">
+          <a class="text-sm text-slate-500 hover:text-accent" href="#">Contact Us</a>
+          <a class="text-sm text-slate-500 hover:text-accent" href="#">Privacy Policy</a>
+          <a class="text-sm text-slate-500 hover:text-accent" href="#">Terms of Service</a>
+          <a class="text-sm text-slate-500 hover:text-accent" href="#">Help Desk</a>
+        </div>
+        <div class="text-sm text-slate-400">
+          © 2023 SchoolStream CMS. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- END: Footer -->
 </body>
+
 </html>
